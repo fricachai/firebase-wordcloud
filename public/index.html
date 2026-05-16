@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Firebase 文字雲</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="文字雲工具">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cloud Firestore 即時同步</p>
+            <h1>Firebase 文字雲</h1>
+          </div>
+          <div class="status" id="status">連線中</div>
+        </header>
+
+        <form class="composer" id="word-form">
+          <label for="word-input">新增文字</label>
+          <div class="input-row">
+            <input id="word-input" name="word" type="text" maxlength="30" autocomplete="off" placeholder="輸入關鍵字，例如：AI、教學、投資" required />
+            <button type="submit">加入</button>
+          </div>
+        </form>
+
+        <section class="cloud-panel">
+          <div id="word-cloud" class="word-cloud" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state">還沒有文字。先新增幾個關鍵字，文字雲會即時出現。</div>
+        </section>
+
+        <section class="word-list" aria-label="文字清單">
+          <div class="section-heading">
+            <h2>目前文字</h2>
+            <button id="refresh-button" type="button">重新整理</button>
+          </div>
+          <div id="word-table" class="word-table"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
